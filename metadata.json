@@ -1,0 +1,6 @@
+{
+  "name": "M.A.P.A. Care",
+  "description": "Ecosistema Clínico de Contención Femenina. Plataforma premium para apoyo psicológico, desafíos cognitivo-conductuales (CBT) y contención emocional de emergencia.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

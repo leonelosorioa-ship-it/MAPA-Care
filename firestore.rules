@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Colección 'users'
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Subcolección 'daily_journals' (Diario de Gratitud personal)
+      match /daily_journals/{journalId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Colección 'clinical_evaluations'
+    match /clinical_evaluations/{evalId} {
+      allow read, write: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Colección 'tasks_cbt' (Cognitive-Behavioral Therapy challenges)
+    // Se permite leer a cualquiera autenticado, pero escribir solo a administradores o para registro personal
+    match /tasks_cbt/{taskId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Colección 'chat_history'
+    match /chat_history/{chatId} {
+      allow read, write: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
+    }
+  }
+}

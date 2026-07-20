@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M.A.P.A.™ Care - Ecosistema Clínico de Contención Femenina</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#72C7CF" />
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=192&h=192&fit=crop&q=80" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service Worker registrado con éxito:', reg.scope))
+            .catch(err => console.error('Error al registrar el Service Worker:', err));
+        });
+      }
+    </script>
+  </head>
+  <body class="bg-[#F7F0F6]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

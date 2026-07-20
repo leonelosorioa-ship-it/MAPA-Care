@@ -1,0 +1,22 @@
+{
+  "short_name": "M.A.P.A. Care",
+  "name": "M.A.P.A.™ Care - Ecosistema Clínico de Contención Femenina",
+  "description": "Plataforma premium por suscripción para la contención emocional y terapia cognitivo-conductual femenina.",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=192&h=192&fit=crop&q=80",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=512&h=512&fit=crop&q=80",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F7F0F6",
+  "theme_color": "#72C7CF",
+  "display": "standalone",
+  "orientation": "portrait"
+}

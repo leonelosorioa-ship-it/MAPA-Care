@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "User subscription and clinical progress tracking record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "subscriptionActive": { "type": "boolean" },
+        "accessLevel": { "type": "string", "enum": ["free", "premium"] },
+        "renewalDate": { "type": "string" },
+        "mood": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "lastEvaluationDate": { "type": "string" },
+        "evaluationsCount": { "type": "integer" }
+      },
+      "required": ["uid", "email", "subscriptionActive", "accessLevel", "renewalDate", "mood", "joinedAt"]
+    },
+    "ClinicalEvaluation": {
+      "title": "ClinicalEvaluation",
+      "description": "Bimonthly clinical status questionnaire evaluation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "answers": {
+          "type": "object"
+        },
+        "totalScore": { "type": "integer" },
+        "interpretation": { "type": "string" }
+      },
+      "required": ["userId", "date", "answers", "totalScore", "interpretation"]
+    },
+    "CBTTask": {
+      "title": "CBTTask",
+      "description": "Completed cognitive behavioral therapy challenge logging",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "clinicalNote": { "type": "string" }
+      },
+      "required": ["userId", "challengeId", "completedAt", "clinicalNote"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Secure therapist-bot chat interaction records",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "audioUrl": { "type": "string" }
+      },
+      "required": ["userId", "role", "content", "timestamp"]
+    },
+    "DailyJournalEntry": {
+      "title": "DailyJournalEntry",
+      "description": "User personal gratitude log entry with notes and pictures",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "note": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProgress",
+      "description": "Main user collection with subscription status and progress profile"
+    },
+    "clinical_evaluations/{evalId}": {
+      "schema": "ClinicalEvaluation",
+      "description": "Bimonthly standardized mental health assessment records"
+    },
+    "tasks_cbt/{taskId}": {
+      "schema": "CBTTask",
+      "description": "CBT daily task accomplishments log"
+    },
+    "chat_history/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Therapy chat logs with clinical assistant Clara"
+    },
+    "users/{userId}/daily_journals/{journalId}": {
+      "schema": "DailyJournalEntry",
+      "description": "User's individual private daily gratitude notes and photos taken with camera"
+    }
+  }
+}
